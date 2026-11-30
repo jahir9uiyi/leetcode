@@ -1,43 +1,33 @@
 class Solution {
 public:
-int x[4]={0,0,-1,1};
-int y[4]={1,-1,0,0};
-bool valid(int n,int m,int i,int j){
-    
-    if(i<0 || i>=n || j<0 || j>=m) return 0;
-return 1;
+int x[4]={1,-1,0,0};
+int y[4]={0,0,1,-1};
+bool valid(int row, int col,int n,int m){
+    if(row<0 || row>=n || col<0 || col>=m) return false;
+    return true;
 }
-void bfs(vector<vector<char>>& grid,int n, int m, int i, int j,vector<vector<bool>>&vis){
+void fun(vector<vector<char>>& grid,int i, int j,int n, int m,vector<vector<int>>&vis){
     vis[i][j]=1;
     for(int k=0;k<4;k++)
     {
-        int r=i+x[k];
-        int c=j+y[k];
-        if(valid(n,m,r,c) && grid[r][c]=='1' && vis[r][c]==0){
-            bfs(grid,n,m,r,c,vis);
+        int row=x[k]+i;
+        int col=y[k]+j;
+        if(valid(row,col,n,m) && grid[row][col]=='1' && vis[row][col]==0){
+            fun(grid,row,col,n,m,vis);
         }
     }
     return;
 }
     int numIslands(vector<vector<char>>& grid) {
-        int i,j;
         int n=grid.size();
-        int m=grid[0].size();
         int res=0;
-        vector<vector<bool>>vis(n);
-        for(int i=0;i<n;i++)
-        {
-            vector<bool>t(m,0);
-            vis[i]=t;
-        }
-        for(int i=0;i<n;i++)
-        {
-            for(int j=0;j<m;j++)
-            {
-                if(grid[i][j]=='1' && vis[i][j]==0)
-                {
-                    bfs(grid,n,m,i,j,vis);
+        int m=grid[0].size();
+        vector<vector<int>>vis(n,vector<int>(m,0));
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                if(grid[i][j]=='1' && vis[i][j]==0){
                     res++;
+                    fun(grid,i,j,n,m,vis);
                 }
             }
         }
