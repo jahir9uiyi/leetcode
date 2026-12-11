@@ -1,33 +1,24 @@
 class Solution {
 public:
-int fun(vector<int>& arr,int i, int n,int k,vector<vector<int>>&dp){
-    if(i==n) return 0;
-    if(k==0) return 0;
-    if(dp[i][k]!=-1) return dp[i][k];
-    if(k==2) // buy
-    {
-        int c1=fun(arr,i+1,n,k-1,dp)-arr[i];
-        int c2=fun(arr,i+1,n,k,dp);
-        return dp[i][k]=max(c1,c2);
-    }
-    if(k==1) // sell
-    {
-        int c1=fun(arr,i+1,n,k+1,dp)+arr[i];
-        int c2=fun(arr,i+1,n,k,dp);
-        return dp[i][k]=max(c1,c2);
-    }
-    return dp[i][k];
-}
-    int maxProfit(vector<int>& arr) {
-         int n=arr.size();
-      int k=2;
-       vector<vector<int>>dp(n+1);
-       for(int i=0;i<=n;i++)
-       {
-        vector<int>t(k+1,-1);
-        dp[i]=t;
-       }
-        int gain=fun(arr,0,n,k,dp);
-        return max(gain,0);
+
+    int maxProfit(vector<int>& prices) {
+       int n=prices.size();
+          int k=2;
+        vector<vector<int>>dp(n+1,vector<int>(k+1,0));
+        for(int i=n-1;i>=0;i--){
+            for(int j=0;j<=k;j++){
+               if(j==0){
+                dp[i][j]=0;
+               }
+                if(j==2){
+                    dp[i][j]=max(dp[i+1][j-1]-prices[i],dp[i+1][j]);
+                }
+                if(j==1){
+                    dp[i][j]=max(dp[i+1][j+1]+prices[i],dp[i+1][j]);
+                    // k++;
+                }
+            }
+        }
+return dp[0][k];
     }
 };
