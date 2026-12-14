@@ -4,28 +4,26 @@ public:
         ListNode* t=head;
         ListNode* before=NULL;
         int p=1;
-        while(p<left)
-        {   
+        while(p<left){
             p++;
             before=t;
             t=t->next;
         }
-        ListNode* curr=t;
-        ListNode* prev=NULL;
-        int time=right-left+1;
-        while(time--)
-        {     
-            ListNode* nex=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=nex;
-        }
-        t->next=curr;
-        if(before==NULL)
-        {
-            return prev;
-        }
+    ListNode* prev=NULL;
+    ListNode* curr=t;
+    int time=right-left+1;
+    while(time--){
+        ListNode* nex=curr->next;
+        curr->next=prev;
+        prev=curr;
+        curr=nex;
+    }
+    t->next=curr;
+    if(before!=NULL){
         before->next=prev;
-return head;
+        return head;
+    }
+return prev;
+
     }
 };
