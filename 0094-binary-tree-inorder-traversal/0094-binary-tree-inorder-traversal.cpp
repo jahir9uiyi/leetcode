@@ -1,15 +1,26 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
 class Solution {
 public:
-vector<int> res;
+        vector<int>res;
 void fun(TreeNode* root){
     if(root==NULL) return;
-    fun(root->left);
+    if(root->left!=NULL) fun(root->left);
     res.push_back(root->val);
-    fun(root->right);
-    return;
+    if(root->right!=NULL) fun(root->right);
+return;
 }
     vector<int> inorderTraversal(TreeNode* root) {
-     fun(root);
+        fun(root);
         return res;
     }
 };
